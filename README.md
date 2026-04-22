@@ -2,9 +2,9 @@
 
 ## 📌 Overview
 
-This project is a **Selenium WebDriver automation framework** built using **Java + TestNG + Maven** to automate UI scenarios from the ExpandTesting practice website.
+This project is a Selenium WebDriver automation framework built using Java + TestNG + Maven to automate UI scenarios from the ExpandTesting practice website.
 
-It follows the **Page Object Model (POM)** design pattern and includes:
+It follows the Page Object Model (POM) design pattern and includes:
 
 - Modular page classes
 - Reusable base methods
@@ -72,16 +72,16 @@ ExpandTest/
 │ │ └── NotesTest.java → Notes module test cases
 │ │
 │ └── utils/
-│ └── RetryAnalyzer.java → Retry failed test execution logic
+│       └── RetryAnalyzer.java → Retry failed test execution logic
 │
 ├── src/test/resources/
-│ └── testdata/
-│ └── config.properties → Configuration file (URL, browser, etc.)
+│    ├── config.properties → Configuration file (URL, browser, etc.)
+│    └── testdata/
+│           └── LoginData.xlsx → Excel sheet for login
+│ 
 │
 ├── report/ → Extent Reports output folder
 ├── screenshot/ → Failure screenshots stored here
-├── target/ → Maven build output (ignored in Git)
-├── test-output/ → TestNG default reports
 │
 ├── pom.xml → Maven dependencies & build config
 └── testng.xml → Test suite configuration
@@ -95,15 +95,15 @@ ExpandTest/
 
 ## 🧪 Test Modules Covered
 
-### 🔐 4.1 User Authentication (Mandatory)
+### User Authentication
 - Verify successful login with valid credentials  
 - Verify login failure with wrong password  
 - Verify login redirects to login page after logout  
-- Verify invalid username/password validation messages  
+- Verify login with empty fields
 
 ---
 
-### 📝 4.2 Notes Management (Mandatory)
+### Notes Management
 - Create a new note and verify it appears in list  
 - Edit note title/description and verify changes  
 - Delete a note and verify removal  
@@ -111,7 +111,7 @@ ExpandTest/
 
 ---
 
-### 🧩 4.3 Form Interactions (Mandatory)
+### Form Interactions
 - Enter values in input fields and verify  
 - Select dropdown option and validate selection  
 - Check/uncheck checkboxes and verify state  
@@ -119,14 +119,14 @@ ExpandTest/
 
 ---
 
-### ⚠️ 4.4 Alerts (Optional)
+### Alerts
 - Trigger JS Alert → Accept and verify message  
 - Trigger JS Confirm → Dismiss and verify result  
 - Trigger JS Prompt → Enter text and validate output  
 
 ---
 
-### 🧾 4.5 Form Validations (Optional)
+### Form Validations
 - Submit note with empty title → verify error  
 - Submit registration with weak password → verify validation  
 - Submit login with invalid email → verify error message  
