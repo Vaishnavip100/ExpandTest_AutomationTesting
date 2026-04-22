@@ -1,0 +1,46 @@
+package listeners;
+
+import com.aventstack.extentreports.*;
+import org.openqa.selenium.WebDriver;
+import org.testng.ITestContext;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
+
+import base.BaseTest;
+import utils.ExtentManager;
+import utils.ScreenshotUtil;
+
+public class TestListener implements ITestListener {
+    private static ExtentReports extent=ExtentManager.getInstance();
+    private static ThreadLocal<ExtentTest> test=new ThreadLocal<>();
+
+    @Override
+    public void onTestStart(ITestResult result) {
+        test.set(extent.createTest(result.getMethod().getMethodName()));
+    }
+
+    @Override
+    public void onTestSuccess(ITestResult result) {
+        test.get().pass("Test Passed");
+    }
+
+    @Override
+    public void onTestFailure(ITestResult result) {
+        WebDriver driver=BaseTest.getDriverStatic();
+        test.get().fail(result.getThrowable());
+        String path=ScreenshotUtil.capture(driver, result.getMethod().getMethodName());
+
+        if (path!=null) {
+            try {
+                test.get().addScreenCaptureFromPath(path);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @Override
+    public void onFinish(ITestContext context) {
+        extent.flush();
+    }
+}
