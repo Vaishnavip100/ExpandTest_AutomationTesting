@@ -95,7 +95,7 @@ ExpandTest/
 
 ## 🧪 Test Modules Covered
 
-### User Authentication
+### 1. User Authentication
 - Verify successful login with valid credentials  
 - Verify login failure with wrong password  
 - Verify login redirects to login page after logout  
@@ -103,7 +103,7 @@ ExpandTest/
 
 ---
 
-### Notes Management
+### 2. Notes Management
 - Create a new note and verify it appears in list  
 - Edit note title/description and verify changes  
 - Delete a note and verify removal  
@@ -111,7 +111,7 @@ ExpandTest/
 
 ---
 
-### Form Interactions
+### 3. Form Interactions
 - Enter values in input fields and verify  
 - Select dropdown option and validate selection  
 - Check/uncheck checkboxes and verify state  
@@ -119,14 +119,14 @@ ExpandTest/
 
 ---
 
-### Alerts
+### 4. Alerts
 - Trigger JS Alert → Accept and verify message  
 - Trigger JS Confirm → Dismiss and verify result  
 - Trigger JS Prompt → Enter text and validate output  
 
 ---
 
-### Form Validations
+### 5. Form Validations
 - Submit note with empty title → verify error  
 - Submit registration with weak password → verify validation  
 - Submit login with invalid email → verify error message  
@@ -135,7 +135,7 @@ ExpandTest/
 
 ## 🚀 How to Run
 
-### Run using TestNG
+### Run using Maven
 ```bash
 mvn test
 ```
@@ -161,5 +161,5 @@ Vaishnavi
 ---
 
 ## 📌 Conclusion
-This project demonstrates a UI automation framework built using Selenium, Java, and TestNG. It covers real-world testing scenarios including authentication, form interactions, validations, alerts, and CRUD operations on notes.
+This project demonstrates a automation framework built using Selenium, Java, and TestNG. It covers real-world testing scenarios including authentication, form interactions, validations, alerts, and CRUD operations on notes.
 The framework is designed with scalability and maintainability using the Page Object Model (POM), reusable utilities, and TestNG listeners. Features like retry logic, screenshot capture, and Extent Reports make the framework robust.
